@@ -39,6 +39,23 @@ jobs:
           chmod +x "$RUNNER_TEMP/bin/openapi-generator-cli"
           PATH="$RUNNER_TEMP/bin:$PATH" bash ./bin/generate-dart-sdk.sh
 
+      # The app ships a Rust core since v4.0.0: the Flutter build hook compiles it, but the C header
+      # and the ffigen bindings have to exist first (upstream: mise run //mobile:codegen:native).
+      - name: Install Rust toolchain
+        working-directory: ./native/crates/native_core_ffi
+        run: |
+          sudo apt-get update && sudo apt-get install -y nasm
+          channel=$(sed -nE 's/^channel = "([^"]+)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --target aarch64-linux-android
+
+      - name: Generate native core bindings
+        working-directory: ./native/crates/native_core_ffi
+        run: |
+          cargo build -p native_core_ffi
+          cd ../../native_core
+          flutter pub get
+          dart run ffigen --config ffigen.yaml
+
       - name: Generate Dart code
         working-directory: ./mobile
         run: |
