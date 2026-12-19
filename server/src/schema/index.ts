@@ -14,6 +14,7 @@ import {
   asset_face_audit,
   asset_metadata_audit,
   asset_ocr_delete_audit,
+  asset_ocr_set_is_pending_reset,
   f_concat_ws,
   f_unaccent,
   immich_uuid_v7,
@@ -49,7 +50,9 @@ import { AssetMetadataAuditTable } from 'src/schema/tables/asset-metadata-audit.
 import { AssetMetadataTable } from 'src/schema/tables/asset-metadata.table.js';
 import { AssetOcrAuditTable } from 'src/schema/tables/asset-ocr-audit.table.js';
 import { AssetOcrTable } from 'src/schema/tables/asset-ocr.table.js';
+import { AssetUploadTable } from 'src/schema/tables/asset-upload.table.js';
 import { AssetTable } from 'src/schema/tables/asset.table.js';
+import { AuthChallengeTable } from 'src/schema/tables/auth-challenge.table.js';
 import { ClusterGroupRequestTable } from 'src/schema/tables/cluster-group-request.table.js';
 import { ClusterGroupTable } from 'src/schema/tables/cluster-group.table.js';
 import { FaceSearchTable } from 'src/schema/tables/face-search.table.js';
@@ -66,6 +69,7 @@ import { NotificationTable } from 'src/schema/tables/notification.table.js';
 import { OcrSearchTable } from 'src/schema/tables/ocr-search.table.js';
 import { PartnerAuditTable } from 'src/schema/tables/partner-audit.table.js';
 import { PartnerTable } from 'src/schema/tables/partner.table.js';
+import { PasskeyTable } from 'src/schema/tables/passkey.table.js';
 import { PersonAuditTable } from 'src/schema/tables/person-audit.table.js';
 import { PersonGroupAuditTable } from 'src/schema/tables/person-group-audit.table.js';
 import { PersonGroupTable } from 'src/schema/tables/person-group.table.js';
@@ -116,11 +120,13 @@ export class ImmichDatabase {
     AssetFaceTable,
     AssetFaceAuditTable,
     AssetMetadataTable,
+    AssetUploadTable,
     AssetMetadataAuditTable,
     AssetJobStatusTable,
     AssetOcrTable,
     AssetOcrAuditTable,
     AssetTable,
+    AuthChallengeTable,
     AssetFileTable,
     AssetExifTable,
     ClusterGroupTable,
@@ -139,6 +145,7 @@ export class ImmichDatabase {
     OcrSearchTable,
     PartnerAuditTable,
     PartnerTable,
+    PasskeyTable,
     PersonTable,
     PersonAuditTable,
     PersonUserTable,
@@ -189,6 +196,7 @@ export class ImmichDatabase {
     asset_metadata_audit,
     asset_face_audit,
     asset_ocr_delete_audit,
+    asset_ocr_set_is_pending_reset,
     album_user_delete,
   ];
 
@@ -223,6 +231,7 @@ export interface DB {
 
   asset: AssetTable;
   asset_audit: AssetAuditTable;
+  auth_challenge: AuthChallengeTable;
   asset_edit: AssetEditTable;
   asset_edit_audit: AssetEditAuditTable;
   asset_exif: AssetExifTable;
@@ -234,6 +243,7 @@ export interface DB {
   asset_job_status: AssetJobStatusTable;
   asset_ocr: AssetOcrTable;
   asset_ocr_audit: AssetOcrAuditTable;
+  asset_upload: AssetUploadTable;
   asset_audio: AssetAudioTable;
   asset_video: AssetVideoTable;
   asset_keyframe: AssetKeyframeTable;
@@ -262,6 +272,8 @@ export interface DB {
 
   partner: PartnerTable;
   partner_audit: PartnerAuditTable;
+
+  passkey: PasskeyTable;
 
   person: PersonTable;
   person_audit: PersonAuditTable;
